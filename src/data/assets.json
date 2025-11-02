@@ -1,0 +1,12 @@
+{
+  "sprites": {
+    "ocean": {
+      "path": "assets/sprites/ocean-tile.png"
+    },
+    "raft": {
+      "path": "assets/sprites/raft.png",
+      "width": 64,
+      "height": 32
+    }
+  }
+}

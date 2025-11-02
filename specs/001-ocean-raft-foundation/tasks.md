@@ -24,16 +24,16 @@ description: "Task list for Ocean Raft Foundation feature implementation"
 
 **Purpose**: Project initialization and basic Phaser 3 + TypeScript + Vite structure
 
-- [ ] T001 Initialize project with Vite and vanilla TypeScript template at repository root
-- [ ] T002 [P] Install Phaser 3.80+ as production dependency via npm
-- [ ] T003 [P] Install TypeScript 5.x and ESLint dev dependencies via npm
-- [ ] T004 [P] Configure tsconfig.json with strict mode and ES2020 target
-- [ ] T005 [P] Configure vite.config.ts with public directory for assets
-- [ ] T006 [P] Create project directory structure: src/scenes/, src/entities/, src/data/, src/types/, src/utils/
-- [ ] T007 [P] Create public/assets/ directory structure: public/assets/sprites/, public/assets/sprites/placeholder/
-- [ ] T008 [P] Add placeholder asset files: public/assets/sprites/ocean-tile.png (128x128 blue gradient)
-- [ ] T009 [P] Add placeholder asset files: public/assets/sprites/raft.png (64x32 brown rectangle)
-- [ ] T010 Configure package.json scripts: dev, build, preview, lint
+- [X] T001 Initialize project with Vite and vanilla TypeScript template at repository root
+- [X] T002 [P] Install Phaser 3.80+ as production dependency via npm
+- [X] T003 [P] Install TypeScript 5.x and ESLint dev dependencies via npm
+- [X] T004 [P] Configure tsconfig.json with strict mode and ES2020 target
+- [X] T005 [P] Configure vite.config.ts with public directory for assets
+- [X] T006 [P] Create project directory structure: src/scenes/, src/entities/, src/data/, src/types/, src/utils/
+- [X] T007 [P] Create public/assets/ directory structure: public/assets/sprites/, public/assets/sprites/placeholder/
+- [X] T008 [P] Add placeholder asset files: public/assets/sprites/ocean-tile.png (128x128 blue gradient)
+- [X] T009 [P] Add placeholder asset files: public/assets/sprites/raft.png (64x32 brown rectangle)
+- [X] T010 Configure package.json scripts: dev, build, preview, lint
 
 ---
 
@@ -43,12 +43,12 @@ description: "Task list for Ocean Raft Foundation feature implementation"
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T011 Create asset manifest JSON file at src/data/assets.json with ocean and raft sprite entries
-- [ ] T012 [P] Create TypeScript type definitions in src/types/game.d.ts for AssetManifest interface
-- [ ] T013 [P] Create game configuration constants in src/main.ts (GAME_WIDTH: 1024, GAME_HEIGHT: 768, TARGET_FPS: 60)
-- [ ] T014 Initialize Phaser Game instance in src/main.ts with OceanScene registration and canvas renderer config
-- [ ] T015 Create base Raft class skeleton in src/entities/raft.ts with constructor signature
-- [ ] T016 Create base OceanScene class skeleton in src/scenes/ocean-scene.ts extending Phaser.Scene
+- [X] T011 Create asset manifest JSON file at src/data/assets.json with ocean and raft sprite entries
+- [X] T012 [P] Create TypeScript type definitions in src/types/game.d.ts for AssetManifest interface
+- [X] T013 [P] Create game configuration constants in src/main.ts (GAME_WIDTH: 1024, GAME_HEIGHT: 768, TARGET_FPS: 60)
+- [X] T014 Initialize Phaser Game instance in src/main.ts with OceanScene registration and canvas renderer config
+- [X] T015 Create base Raft class skeleton in src/entities/raft.ts with constructor signature
+- [X] T016 Create base OceanScene class skeleton in src/scenes/ocean-scene.ts extending Phaser.Scene
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -67,13 +67,13 @@ description: "Task list for Ocean Raft Foundation feature implementation"
 
 ### Implementation for User Story 1
 
-- [ ] T017 [P] [US1] Implement OceanScene.preload() method to load asset manifest and ocean sprite in src/scenes/ocean-scene.ts
-- [ ] T018 [P] [US1] Add loaderror event handler in OceanScene.preload() to track failed asset loads in assetErrors Map
-- [ ] T019 [US1] Implement OceanScene.create() method to create ocean TileSprite filling viewport in src/scenes/ocean-scene.ts
-- [ ] T020 [US1] Add fallback logic in OceanScene.create() to use blue rectangle (0x1E90FF) if ocean sprite fails to load
-- [ ] T021 [US1] Implement OceanScene.update() method to scroll ocean TileSprite (tilePositionX += 0.5, tilePositionY += 0.2)
-- [ ] T022 [US1] Add window resize handling in OceanScene.create() to scale ocean TileSprite on resize events
-- [ ] T023 [US1] Configure Phaser game in src/main.ts to use Scale.RESIZE mode for responsive viewport
+- [X] T017 [P] [US1] Implement OceanScene.preload() method to load asset manifest and ocean sprite in src/scenes/ocean-scene.ts
+- [X] T018 [P] [US1] Add loaderror event handler in OceanScene.preload() to track failed asset loads in assetErrors Map
+- [X] T019 [US1] Implement OceanScene.create() method to create ocean TileSprite filling viewport in src/scenes/ocean-scene.ts
+- [X] T020 [US1] Add fallback logic in OceanScene.create() to use blue rectangle (0x1E90FF) if ocean sprite fails to load
+- [X] T021 [US1] Implement OceanScene.update() method to scroll ocean TileSprite (tilePositionX += 0.5, tilePositionY += 0.2)
+- [X] T022 [US1] Add window resize handling in OceanScene.create() to scale ocean TileSprite on resize events
+- [X] T023 [US1] Configure Phaser game in src/main.ts to use Scale.RESIZE mode for responsive viewport
 
 **Checkpoint**: User Story 1 complete - ocean scene is visible and animating. Test by running `npm run dev` and verifying ocean renders and scrolls.
 
@@ -92,12 +92,12 @@ description: "Task list for Ocean Raft Foundation feature implementation"
 
 ### Implementation for User Story 2
 
-- [ ] T024 [P] [US2] Implement Raft class constructor in src/entities/raft.ts accepting scene, x, y, and optional texture parameter
-- [ ] T025 [P] [US2] Add sprite or rectangle creation logic in Raft constructor with brown fallback (0x8B4513, 64x32)
-- [ ] T026 [P] [US2] Initialize Raft position, velocity, speed, and display size fields in constructor
-- [ ] T027 [US2] Extend OceanScene.preload() to load raft sprite from asset manifest
-- [ ] T028 [US2] Extend OceanScene.create() to instantiate Raft entity at viewport center (width/2, height/2)
-- [ ] T029 [US2] Add fallback logic in Raft instantiation to handle missing raft texture gracefully
+- [X] T024 [P] [US2] Implement Raft class constructor in src/entities/raft.ts accepting scene, x, y, and optional texture parameter
+- [X] T025 [P] [US2] Add sprite or rectangle creation logic in Raft constructor with brown fallback (0x8B4513, 64x32)
+- [X] T026 [P] [US2] Initialize Raft position, velocity, speed, and display size fields in constructor
+- [X] T027 [US2] Extend OceanScene.preload() to load raft sprite from asset manifest
+- [X] T028 [US2] Extend OceanScene.create() to instantiate Raft entity at viewport center (width/2, height/2)
+- [X] T029 [US2] Add fallback logic in Raft instantiation to handle missing raft texture gracefully
 
 **Checkpoint**: User Story 2 complete - raft is visible on ocean. Test by running `npm run dev` and verifying raft sprite/rectangle appears.
 
@@ -125,22 +125,22 @@ description: "Task list for Ocean Raft Foundation feature implementation"
 
 ### Implementation for User Story 3
 
-- [ ] T030 [P] [US3] Implement Raft.setVelocity(vx, vy) method in src/entities/raft.ts to update velocityX and velocityY fields
-- [ ] T031 [P] [US3] Implement Raft.update(delta, bounds) method to apply velocity to position and clamp to boundaries
-- [ ] T032 [P] [US3] Implement Raft.getPosition() method to return current x and y coordinates
-- [ ] T033 [P] [US3] Implement Raft.getBounds() method to return Phaser.Geom.Rectangle for future collision detection
-- [ ] T034 [US3] Add position clamping logic in Raft.update() using Phaser.Math.Clamp for x and y within bounds
-- [ ] T035 [US3] Extend OceanScene.create() to initialize cursor keys using this.input.keyboard.createCursorKeys()
-- [ ] T036 [US3] Extend OceanScene.create() to initialize WASD keys using this.input.keyboard.addKeys()
-- [ ] T037 [US3] Implement input processing in OceanScene.update() to read cursor and WASD key states
-- [ ] T038 [US3] Calculate velocity based on input state in OceanScene.update() (speed = 200 px/s)
-- [ ] T039 [US3] Normalize diagonal movement velocity in OceanScene.update() (multiply by 0.707 when both axes active)
-- [ ] T040 [US3] Call raft.setVelocity() with calculated velocity in OceanScene.update()
-- [ ] T041 [US3] Call raft.update(delta, bounds) in OceanScene.update() passing delta and camera dimensions
-- [ ] T042 [US3] Implement clearInputState() private method in OceanScene to reset raft velocity to zero
-- [ ] T043 [US3] Add blur event handler in OceanScene.create() to call clearInputState() and pause scene (FR-016)
-- [ ] T044 [US3] Add focus event handler in OceanScene.create() to resume scene
-- [ ] T045 [US3] Add visibilitychange event handler in OceanScene.create() to pause when document.hidden is true (FR-018)
+- [X] T030 [P] [US3] Implement Raft.setVelocity(vx, vy) method in src/entities/raft.ts to update velocityX and velocityY fields
+- [X] T031 [P] [US3] Implement Raft.update(delta, bounds) method to apply velocity to position and clamp to boundaries
+- [X] T032 [P] [US3] Implement Raft.getPosition() method to return current x and y coordinates
+- [X] T033 [P] [US3] Implement Raft.getBounds() method to return Phaser.Geom.Rectangle for future collision detection
+- [X] T034 [US3] Add position clamping logic in Raft.update() using Phaser.Math.Clamp for x and y within bounds
+- [X] T035 [US3] Extend OceanScene.create() to initialize cursor keys using this.input.keyboard.createCursorKeys()
+- [X] T036 [US3] Extend OceanScene.create() to initialize WASD keys using this.input.keyboard.addKeys()
+- [X] T037 [US3] Implement input processing in OceanScene.update() to read cursor and WASD key states
+- [X] T038 [US3] Calculate velocity based on input state in OceanScene.update() (speed = 200 px/s)
+- [X] T039 [US3] Normalize diagonal movement velocity in OceanScene.update() (multiply by 0.707 when both axes active)
+- [X] T040 [US3] Call raft.setVelocity() with calculated velocity in OceanScene.update()
+- [X] T041 [US3] Call raft.update(delta, bounds) in OceanScene.update() passing delta and camera dimensions
+- [X] T042 [US3] Implement clearInputState() private method in OceanScene to reset raft velocity to zero
+- [X] T043 [US3] Add blur event handler in OceanScene.create() to call clearInputState() and pause scene (FR-016)
+- [X] T044 [US3] Add focus event handler in OceanScene.create() to resume scene
+- [X] T045 [US3] Add visibilitychange event handler in OceanScene.create() to pause when document.hidden is true (FR-018)
 
 **Checkpoint**: User Story 3 complete - raft movement is fully functional. Test all directional controls, boundary clamping, focus loss, and pause behavior.
 
@@ -150,10 +150,10 @@ description: "Task list for Ocean Raft Foundation feature implementation"
 
 **Purpose**: Improvements that affect multiple user stories and project-wide quality
 
-- [ ] T046 [P] Add ESLint configuration in .eslintrc.json with TypeScript rules and strict mode
-- [ ] T047 [P] Add Prettier configuration in .prettierrc with project formatting standards
-- [ ] T048 [P] Create README.md in repository root with project description and setup instructions
-- [ ] T049 Run linter and fix any issues across all source files using npm run lint
+- [X] T046 [P] Add ESLint configuration in .eslintrc.json with TypeScript rules and strict mode
+- [X] T047 [P] Add Prettier configuration in .prettierrc with project formatting standards
+- [X] T048 [P] Create README.md in repository root with project description and setup instructions
+- [X] T049 Run linter and fix any issues across all source files using npm run lint
 - [ ] T050 Add inline code comments in src/scenes/ocean-scene.ts explaining scene lifecycle
 - [ ] T051 Add inline code comments in src/entities/raft.ts explaining movement and boundary logic
 - [ ] T052 Verify all FR requirements (FR-001 through FR-018) are satisfied through manual testing
