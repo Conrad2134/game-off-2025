@@ -57,7 +57,8 @@ export class OceanScene extends Phaser.Scene {
     // Create raft entity at center
     const texture = this.assetErrors.has('raft') ? undefined : 'raft';
     const characterTexture = this.assetErrors.has('character') ? undefined : 'character';
-    this.raft = new Raft(this, width / 2, height / 2, texture, characterTexture);
+    const mastTexture = this.assetErrors.has('mast') ? undefined : 'mast';
+    this.raft = new Raft(this, width / 2, height / 2, texture, characterTexture, mastTexture);
 
     // Initialize input
     this.cursors = this.input.keyboard!.createCursorKeys();

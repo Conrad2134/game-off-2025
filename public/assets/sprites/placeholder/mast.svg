@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 48">
+  <!-- Mast pole -->
+  <rect x="11" y="0" width="2" height="48" fill="#8B4513"/>
+  
+  <!-- Sail - much larger and extends further -->
+  <path d="M 13 6 Q 22 16 13 26 Z" fill="#FFFFFF" stroke="#8B7355" stroke-width="0.8"/>
+  
+  <!-- Rope details -->
+  <line x1="12" y1="6" x2="22" y2="16" stroke="#654321" stroke-width="0.4"/>
+  <line x1="12" y1="26" x2="22" y2="16" stroke="#654321" stroke-width="0.4"/>
+</svg>

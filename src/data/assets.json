@@ -12,6 +12,11 @@
       "path": "assets/sprites/placeholder/character.svg",
       "width": 32,
       "height": 32
+    },
+    "mast": {
+      "path": "assets/sprites/placeholder/mast.svg",
+      "width": 24,
+      "height": 48
     }
   }
 }

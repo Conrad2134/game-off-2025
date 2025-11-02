@@ -3,6 +3,7 @@ import Phaser from 'phaser';
 export class Raft {
   private sprite: Phaser.GameObjects.Sprite | Phaser.GameObjects.Rectangle;
   private characterSprite: Phaser.GameObjects.Sprite | null = null;
+  private mastSprite: Phaser.GameObjects.Sprite | null = null;
   private x: number;
   private y: number;
   private velocityX: number = 0;
@@ -10,7 +11,7 @@ export class Raft {
   private displayWidth: number = 64;
   private displayHeight: number = 32;
 
-  constructor(scene: Phaser.Scene, x: number, y: number, texture?: string, characterTexture?: string) {
+  constructor(scene: Phaser.Scene, x: number, y: number, texture?: string, characterTexture?: string, mastTexture?: string) {
     this.x = x;
     this.y = y;
 
@@ -22,10 +23,15 @@ export class Raft {
       // Fallback: brown rectangle
       this.sprite = scene.add.rectangle(x, y, this.displayWidth, this.displayHeight, 0x8b4513);
     }
+    // Add mast sprite on the raft (offset to the right)
+    if (mastTexture && scene.textures.exists(mastTexture)) {
+      this.mastSprite = scene.add.sprite(x + 16, y - 16, mastTexture);
+      this.mastSprite.setDisplaySize(24, 48);
+    }
 
-    // Add character sprite on top of the raft
+    // Add character sprite on top of the raft (offset to the left)
     if (characterTexture && scene.textures.exists(characterTexture)) {
-      this.characterSprite = scene.add.sprite(x, y - 8, characterTexture);
+      this.characterSprite = scene.add.sprite(x - 12, y - 8, characterTexture);
       this.characterSprite.setDisplaySize(32, 32);
     }
   }
@@ -50,8 +56,11 @@ export class Raft {
 
     // Update sprite positions
     this.sprite.setPosition(this.x, this.y);
+    if (this.mastSprite) {
+      this.mastSprite.setPosition(this.x + 16, this.y - 16);
+    }
     if (this.characterSprite) {
-      this.characterSprite.setPosition(this.x, this.y - 8);
+      this.characterSprite.setPosition(this.x - 12, this.y - 8);
     }
   }
 
