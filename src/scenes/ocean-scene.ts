@@ -121,15 +121,15 @@ export class OceanScene extends Phaser.Scene {
 
     // Process input
     const speed = 120;
-    let velocityX = 0;
+    const driftSpeed = -60; // Natural left drift
+    let velocityX = driftSpeed; // Start with natural drift
     let velocityY = 0;
 
-    if (this.cursors.left.isDown || this.wasd.left.isDown) {
-      velocityX = -speed;
-    }
+    // Right key overrides drift
     if (this.cursors.right.isDown || this.wasd.right.isDown) {
       velocityX = speed;
     }
+    
     if (this.cursors.up.isDown || this.wasd.up.isDown) {
       velocityY = -speed;
     }
