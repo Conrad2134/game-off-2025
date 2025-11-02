@@ -1,0 +1,17 @@
+<svg width="32" height="32" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+  <!-- Head -->
+  <rect x="12" y="4" width="8" height="8" fill="#d4a574"/>
+  <!-- Hair -->
+  <rect x="12" y="4" width="8" height="2" fill="#3d2817"/>
+  <!-- Body -->
+  <rect x="10" y="12" width="12" height="8" fill="#4a90e2"/>
+  <!-- Arms -->
+  <rect x="8" y="14" width="2" height="6" fill="#d4a574"/>
+  <rect x="22" y="14" width="2" height="6" fill="#d4a574"/>
+  <!-- Legs -->
+  <rect x="12" y="20" width="3" height="8" fill="#2d5f3f"/>
+  <rect x="17" y="20" width="3" height="8" fill="#2d5f3f"/>
+  <!-- Eyes -->
+  <rect x="14" y="7" width="2" height="2" fill="#2c1810"/>
+  <rect x="18" y="7" width="2" height="2" fill="#2c1810"/>
+</svg>

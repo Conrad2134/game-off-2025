@@ -13,6 +13,10 @@ export class OceanScene extends Phaser.Scene {
     right: Phaser.Input.Keyboard.Key;
   };
   private assetErrors: Map<string, boolean> = new Map();
+  private songKeys: string[] = ['wayfinding-1', 'wayfinding-2', 'wayfinding-3'];
+  private currentSongIndex: number = 0;
+  private currentMusic?: Phaser.Sound.BaseSound;
+  private shuffledSongKeys: string[] = [];
 
   constructor() {
     super({ key: 'ocean' });
@@ -29,6 +33,11 @@ export class OceanScene extends Phaser.Scene {
     // Load assets from manifest
     Object.entries(assetManifest.sprites).forEach(([key, def]) => {
       this.load.image(key, def.path);
+    });
+
+    // Load music files
+    this.songKeys.forEach((key, index) => {
+      this.load.audio(key, `assets/audio/songs/wayfinding-${index + 1}.mp3`);
     });
   }
 
@@ -47,7 +56,8 @@ export class OceanScene extends Phaser.Scene {
 
     // Create raft entity at center
     const texture = this.assetErrors.has('raft') ? undefined : 'raft';
-    this.raft = new Raft(this, width / 2, height / 2, texture);
+    const characterTexture = this.assetErrors.has('character') ? undefined : 'character';
+    this.raft = new Raft(this, width / 2, height / 2, texture, characterTexture);
 
     // Initialize input
     this.cursors = this.input.keyboard!.createCursorKeys();
@@ -69,9 +79,37 @@ export class OceanScene extends Phaser.Scene {
         this.handlePause();
       }
     });
-
     // Handle window resize
     this.scale.on('resize', this.handleResize, this);
+
+    // Shuffle the song keys and start playing music
+    this.shuffledSongKeys = Phaser.Utils.Array.Shuffle([...this.songKeys]);
+    this.currentSongIndex = 0;
+    this.playNextSong();
+  }
+
+  private playNextSong(): void {
+    // Stop current music if playing
+    if (this.currentMusic) {
+      this.currentMusic.stop();
+    }
+
+    // Play the next song in the shuffled playlist
+    const songKey = this.shuffledSongKeys[this.currentSongIndex];
+    if (!this.assetErrors.has(songKey)) {
+      this.currentMusic = this.sound.add(songKey);
+      this.currentMusic.play();
+      
+      // When song ends, play the next one
+      this.currentMusic.once('complete', () => {
+        this.currentSongIndex = (this.currentSongIndex + 1) % this.shuffledSongKeys.length;
+        // Re-shuffle when we've played all songs
+        if (this.currentSongIndex === 0) {
+          this.shuffledSongKeys = Phaser.Utils.Array.Shuffle([...this.songKeys]);
+        }
+        this.playNextSong();
+      });
+    }
   }
 
   update(_time: number, delta: number): void {
@@ -80,7 +118,7 @@ export class OceanScene extends Phaser.Scene {
     this.ocean.tilePositionY += 0.2;
 
     // Process input
-    const speed = 200;
+    const speed = 120;
     let velocityX = 0;
     let velocityY = 0;
 
@@ -118,10 +156,16 @@ export class OceanScene extends Phaser.Scene {
   private handlePause(): void {
     this.scene.pause();
     this.clearInputState();
+    if (this.currentMusic && this.currentMusic.isPlaying) {
+      this.currentMusic.pause();
+    }
   }
 
   private handleResume(): void {
     this.scene.resume();
+    if (this.currentMusic && this.currentMusic.isPaused) {
+      this.currentMusic.resume();
+    }
   }
 
   private handleResize(gameSize: Phaser.Structs.Size): void {
