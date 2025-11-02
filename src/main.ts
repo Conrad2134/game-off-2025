@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { StartScene } from './scenes/start-scene';
 import { OceanScene } from './scenes/ocean-scene';
 
 // Game configuration constants
@@ -21,10 +22,10 @@ const config: Phaser.Types.Core.GameConfig = {
     target: TARGET_FPS,
     forceSetTimeOut: false,
   },
-  scene: [OceanScene],
+  scene: [StartScene, OceanScene],
   render: {
-    antialias: true,
-    pixelArt: false,
+    antialias: false,
+    pixelArt: true,
   },
 };
 
