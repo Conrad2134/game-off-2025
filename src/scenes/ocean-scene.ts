@@ -112,10 +112,11 @@ export class OceanScene extends Phaser.Scene {
     }
   }
 
-  update(_time: number, delta: number): void {
-    // Scroll ocean for wave animation
+  update(time: number, delta: number): void {
+    // Scroll ocean horizontally with wavy vertical motion
     this.ocean.tilePositionX += 0.5;
-    this.ocean.tilePositionY += 0.2;
+    // Use sine wave for natural vertical oscillation
+    this.ocean.tilePositionY = Math.sin(time * 0.001) * 20;
 
     // Process input
     const speed = 120;
