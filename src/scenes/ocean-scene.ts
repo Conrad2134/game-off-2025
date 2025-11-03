@@ -280,9 +280,9 @@ export class OceanScene extends Phaser.Scene {
     }
 
     // Process input
-    const speed = 120;
-    const verticalSpeed = 180; // Faster vertical movement
-    const driftSpeed = -60; // Natural left drift
+    const speed = 160;
+    const verticalSpeed = 240; // Faster vertical movement
+    const driftSpeed = -80; // Natural left drift
     let velocityX = driftSpeed; // Start with natural drift
     let velocityY = 0;
 

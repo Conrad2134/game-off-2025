@@ -154,8 +154,14 @@ export class DialogBox extends Phaser.GameObjects.Container {
 
   private setupInput(): void {
     if (this.scene.input.keyboard) {
-      // Space key to advance dialogue
+      // Space or Enter key to advance dialogue
       this.scene.input.keyboard.on('keydown-SPACE', () => {
+        if (this.isVisible) {
+          this.advanceDialogue();
+        }
+      });
+      
+      this.scene.input.keyboard.on('keydown-ENTER', () => {
         if (this.isVisible) {
           this.advanceDialogue();
         }

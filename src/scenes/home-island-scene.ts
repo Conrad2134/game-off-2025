@@ -7,7 +7,8 @@ import Phaser from 'phaser';
 import { PlayerCharacter } from '../entities/player-character';
 import { StationaryNPC } from '../entities/stationary-npc';
 import { Stall } from '../entities/stall';
-import { InteractionSystem } from '../systems/interaction-system';
+import { Raft } from '../entities/raft';
+import { DialogBox } from '../components/dialog-box';
 import type { EntitiesData, HomeIslandData } from '../types/entities';
 import entitiesData from '../data/entities.json';
 import assetsData from '../data/assets.json';
@@ -15,9 +16,11 @@ import assetsData from '../data/assets.json';
 export class HomeIslandScene extends Phaser.Scene {
   private player!: PlayerCharacter;
   private islandData!: HomeIslandData;
-  private interactionSystem!: InteractionSystem;
   private npcs: StationaryNPC[] = [];
   private stalls: Stall[] = [];
+  private raft!: Raft;
+  private dialogBox!: DialogBox;
+  private waterBoundary!: Phaser.GameObjects.Rectangle;
   private debugText?: Phaser.GameObjects.Text;
   private debugMode: boolean = false;
   private ocean!: Phaser.GameObjects.TileSprite;
@@ -76,10 +79,10 @@ export class HomeIslandScene extends Phaser.Scene {
       width: assets['stall-shop'].width * 2,
       height: assets['stall-shop'].height * 2
     });
-    this.load.svg('dock', assets['dock'].path, {
-      width: assets['dock'].width * 2,
-      height: assets['dock'].height * 2
-    });
+    
+    // Load raft and mast for water's edge
+    this.load.image('raft', assets['raft'].path);
+    this.load.image('mast', assets['mast'].path);
     
     // Load terrain elements
     this.load.svg('terrain-tree', assets['terrain-tree'].path, {
@@ -114,11 +117,17 @@ export class HomeIslandScene extends Phaser.Scene {
     // Create NPCs
     this.createNPCs();
     
-    // Create stalls
+    // Create stalls (excluding dock)
     this.createStalls();
     
-    // Setup interaction system
-    this.setupInteractionSystem();
+    // Create raft at water's edge
+    this.createRaft();
+    
+    // Setup water collision boundary
+    this.setupWaterBoundary();
+    
+    // Create dialog box
+    this.createDialogBox();
     
     // Setup camera
     this.setupCamera();
@@ -225,8 +234,10 @@ export class HomeIslandScene extends Phaser.Scene {
     const { width, height } = this.cameras.main;
     const beachHeight = (height * 3) / 4; // Top 3/4 is beach
     
-    // Create stalls positioned relative to screen size
+    // Create stalls positioned relative to screen size (skip dock)
     for (const stallData of this.islandData.stalls) {
+      if (stallData.stallType === 'dock') continue; // Skip dock, we'll use raft instead
+      
       const scaledX = (stallData.x / 800) * width;
       const scaledY = (stallData.y / 600) * beachHeight;
       
@@ -239,21 +250,45 @@ export class HomeIslandScene extends Phaser.Scene {
     }
   }
 
-  private setupInteractionSystem(): void {
-    this.interactionSystem = new InteractionSystem({
+  private createRaft(): void {
+    const { width, height } = this.cameras.main;
+    const beachHeight = (height * 3) / 4;
+    
+    // Position raft at water's edge (where dock was)
+    const raftX = (600 / 800) * width;
+    const raftY = beachHeight - 30; // Just above water line
+    
+    const texture = this.assetErrors.has('raft') ? undefined : 'raft';
+    const mastTexture = this.assetErrors.has('mast') ? undefined : 'mast';
+    
+    // Create raft without character sprite (pass undefined for character)
+    this.raft = new Raft(this, raftX, raftY, texture, undefined, mastTexture);
+    // Raft sprites have their own depth settings internally
+  }
+
+  private setupWaterBoundary(): void {
+    const { width, height } = this.cameras.main;
+    const beachHeight = (height * 3) / 4;
+    
+    // Create invisible boundary at water's edge
+    this.waterBoundary = this.add.rectangle(width / 2, beachHeight, width, 10, 0xff0000, 0);
+    this.physics.add.existing(this.waterBoundary, true); // true = static body
+    
+    // Add collision between player and water boundary
+    this.physics.add.collider(this.player, this.waterBoundary);
+  }
+
+  private createDialogBox(): void {
+    const { width, height } = this.cameras.main;
+    
+    this.dialogBox = new DialogBox({
       scene: this,
-      player: this.player
+      x: width / 2,
+      y: height - 100,
+      width: 600,
+      height: 150
     });
-    
-    // Register all NPCs with the interaction system
-    for (const npc of this.npcs) {
-      this.interactionSystem.registerNPC(npc);
-    }
-    
-    // Register all stalls with the interaction system
-    for (const stall of this.stalls) {
-      this.interactionSystem.registerStall(stall);
-    }
+    this.dialogBox.setScrollFactor(0);
   }
 
   private setupCamera(): void {
@@ -296,35 +331,147 @@ export class HomeIslandScene extends Phaser.Scene {
     this.debugText.setScrollFactor(0);
     this.debugText.setDepth(1000);
   }
+  private checkNPCInteractions(): void {
+    if (this.dialogBox.isShowing()) {
+      return; // Don't check for new interactions while dialog is showing
+    }
+    
+    const playerPos = this.player.getPosition();
+    let foundNearby = false;
+    
+    // Check NPCs
+    for (const npc of this.npcs) {
+      const distance = Phaser.Math.Distance.Between(playerPos.x, playerPos.y, npc.x, npc.y);
+      
+      if (distance < 80 && npc.isInteractable()) {
+        npc.showInteractionIcon();
+        foundNearby = true;
+        
+        if (this.input.keyboard) {
+          const eKey = this.input.keyboard.addKey('E');
+          const enterKey = this.input.keyboard.addKey('ENTER');
+          
+          if (Phaser.Input.Keyboard.JustDown(eKey) || Phaser.Input.Keyboard.JustDown(enterKey)) {
+            this.showNPCDialog(npc);
+            return;
+          }
+        }
+      } else {
+        npc.hideInteractionIcon();
+      }
+    }
+    
+    // Check Stalls
+    for (const stall of this.stalls) {
+      const distance = Phaser.Math.Distance.Between(playerPos.x, playerPos.y, stall.x, stall.y);
+      
+      if (distance < 80 && stall.isActive()) {
+        stall.showInteractionIcon();
+        foundNearby = true;
+        
+        if (this.input.keyboard) {
+          const eKey = this.input.keyboard.addKey('E');
+          const enterKey = this.input.keyboard.addKey('ENTER');
+          
+          if (Phaser.Input.Keyboard.JustDown(eKey) || Phaser.Input.Keyboard.JustDown(enterKey)) {
+            this.showStallDialog(stall);
+            return;
+          }
+        }
+      } else {
+        stall.hideInteractionIcon();
+      }
+    }
+  }
+
+  private showNPCDialog(npc: StationaryNPC): void {
+    // Get NPC dialogue from dialogues.json or use placeholder
+    const npcName = npc.npcType.charAt(0).toUpperCase() + npc.npcType.slice(1);
+    const message = `Hello! I'm a ${npc.npcType}. (NPC dialogue system coming soon!)`;
+    this.dialogBox.showDialogue(npcName, message);
+  }
+
+  private showStallDialog(stall: Stall): void {
+    const stallName = stall.stallType.charAt(0).toUpperCase() + stall.stallType.slice(1);
+    const message = stall.getInteractionMessage() || 'This stall is currently closed.';
+    this.dialogBox.showDialogue(stallName, message);
+  }
+
+  private checkRaftInteraction(): void {
+    const playerPos = this.player.getPosition();
+    const raftPos = this.raft.getPosition();
+    const distance = Phaser.Math.Distance.Between(playerPos.x, playerPos.y, raftPos.x, raftPos.y);
+    
+    // Check if player is near raft and presses interact key
+    if (distance < 80 && !this.dialogBox.isShowing()) {
+      if (this.input.keyboard) {
+        const eKey = this.input.keyboard.addKey('E');
+        const enterKey = this.input.keyboard.addKey('ENTER');
+        
+        if (Phaser.Input.Keyboard.JustDown(eKey) || Phaser.Input.Keyboard.JustDown(enterKey)) {
+          this.showRaftDialog();
+        }
+      }
+    }
+  }
+
+  private showRaftDialog(): void {
+    // Create yes/no dialog
+    const message = 'Set sail on the ocean? (Y/N)';
+    this.dialogBox.showDialogue('Your Raft', message);
+    
+    // Setup Y/N input handlers
+    const handleYes = () => {
+      this.input.keyboard?.off('keydown-Y', handleYes);
+      this.input.keyboard?.off('keydown-N', handleNo);
+      this.launchOceanScene();
+    };
+    
+    const handleNo = () => {
+      this.input.keyboard?.off('keydown-Y', handleYes);
+      this.input.keyboard?.off('keydown-N', handleNo);
+      this.dialogBox.hide();
+    };
+    
+    if (this.input.keyboard) {
+      this.input.keyboard.once('keydown-Y', handleYes);
+      this.input.keyboard.once('keydown-N', handleNo);
+    }
+  }
+
+  private launchOceanScene(): void {
+    this.dialogBox.hide();
+    this.cameras.main.fadeOut(500, 0, 0, 0);
+    this.cameras.main.once('camerafadeoutcomplete', () => {
+      this.scene.start('ocean');
+    });
+  }
+
   update(_time: number, delta: number): void {
     // Update player
     this.player.update(delta);
     
-    // Update interaction system
-    this.interactionSystem.update();
-    this.interactionSystem.update();
+    // Check NPC/Stall interactions
+    this.checkNPCInteractions();
+    
+    // Check raft interaction
+    this.checkRaftInteraction();
     
     // Update debug UI
     if (this.debugMode && this.debugText) {
       const playerPos = this.player.getPosition();
-      const nearbyNPC = this.interactionSystem.getNearbyNPC();
-      const nearbyStall = this.interactionSystem.getNearbyStall();
-      let entityInfo = 'none';
-      if (nearbyNPC) {
-        entityInfo = `NPC: ${nearbyNPC.npcType}`;
-      } else if (nearbyStall) {
-        entityInfo = `Stall: ${nearbyStall.stallType}`;
-      }
+      const raftPos = this.raft.getPosition();
+      const distance = Phaser.Math.Distance.Between(playerPos.x, playerPos.y, raftPos.x, raftPos.y);
       
       const debugInfo = [
         'DEBUG MODE (Press D to toggle)',
         `Player: (${Math.round(playerPos.x)}, ${Math.round(playerPos.y)})`,
         `Speed: ${this.player.getPlayerSpeed()}`,
-        `Nearby: ${entityInfo}`,
-        `Dialog showing: ${this.interactionSystem.isDialogShowing()}`,
+        `Distance to raft: ${Math.round(distance)}`,
+        `Dialog showing: ${this.dialogBox.isShowing()}`,
         `FPS: ${Math.round(this.game.loop.actualFps)}`,
         '',
-        'Controls: Arrow keys/WASD = Move, E/Enter = Interact, Space = Advance'
+        'Controls: Arrow keys/WASD = Move, E/Enter = Interact at raft, Y/N = Dialog choice'
       ];
       this.debugText.setText(debugInfo.join('\n'));
     }

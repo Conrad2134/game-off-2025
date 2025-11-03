@@ -7,8 +7,8 @@ export class Raft {
   private scene: Phaser.Scene;
   private x: number;
   private y: number;
-  private displayWidth: number = 64;
-  private displayHeight: number = 32;
+  private displayWidth: number = 96;
+  private displayHeight: number = 48;
   
   // Health system (for ocean navigation mini-game)
   public health: number = 3;
@@ -20,6 +20,12 @@ export class Raft {
     this.scene = scene;
     this.x = x;
     this.y = y;
+
+    // Make raft bigger when no character sprite (home island display)
+    if (!characterTexture) {
+      this.displayWidth = 128;
+      this.displayHeight = 64;
+    }
 
     // Create physics-enabled sprite
     if (texture && scene.textures.exists(texture)) {
@@ -44,8 +50,11 @@ export class Raft {
     }
     // Add mast sprite on the raft (offset to the right)
     if (mastTexture && scene.textures.exists(mastTexture)) {
-      this.mastSprite = scene.add.sprite(x + 16, y - 16, mastTexture);
-      this.mastSprite.setDisplaySize(24, 48);
+      const mastScale = characterTexture ? 1 : 1.5; // Bigger mast without character
+      const mastOffset = characterTexture ? 16 : 20;
+      const mastHeight = characterTexture ? 48 : 64;
+      this.mastSprite = scene.add.sprite(x + mastOffset, y - 16, mastTexture);
+      this.mastSprite.setDisplaySize(24 * mastScale, mastHeight);
     }
 
     // Add character sprite on top of the raft (offset to the left)
