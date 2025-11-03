@@ -1,0 +1,22 @@
+{
+  "fisherman": {
+    "id": "npc-fisherman",
+    "name": "Fisherman",
+    "greeting": "Hello, sailor! The seas have been calm today. Perfect for gathering shells!"
+  },
+  "elder": {
+    "id": "npc-elder",
+    "name": "Island Elder",
+    "greeting": "Welcome, young wayfinder. The ocean calls to those brave enough to answer."
+  },
+  "merchant": {
+    "id": "npc-merchant",
+    "name": "Merchant",
+    "greeting": "Greetings! I have wares to trade... well, I will soon!"
+  },
+  "villager": {
+    "id": "npc-villager",
+    "name": "Villager",
+    "greeting": "Nice weather we're having!"
+  }
+}

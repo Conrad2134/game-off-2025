@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { StartScene } from './scenes/start-scene';
 import { OceanScene } from './scenes/ocean-scene';
+import { HomeIslandScene } from './scenes/home-island-scene';
 
 // Game configuration constants
 const GAME_WIDTH = 1024;
@@ -22,7 +23,7 @@ const config: Phaser.Types.Core.GameConfig = {
     target: TARGET_FPS,
     forceSetTimeOut: false,
   },
-  scene: [StartScene, OceanScene],
+  scene: [StartScene, OceanScene, HomeIslandScene],
   physics: {
     default: 'arcade',
     arcade: {

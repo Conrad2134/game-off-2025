@@ -42,6 +42,61 @@
       "path": "assets/sprites/collectibles/wood.png",
       "width": 40,
       "height": 40
+    },
+    "player-character": {
+      "path": "assets/sprites/characters/player-character.svg",
+      "width": 32,
+      "height": 32
+    },
+    "npc-fisherman": {
+      "path": "assets/sprites/characters/npc-fisherman.svg",
+      "width": 32,
+      "height": 32
+    },
+    "npc-elder": {
+      "path": "assets/sprites/characters/npc-elder.svg",
+      "width": 32,
+      "height": 32
+    },
+    "npc-merchant": {
+      "path": "assets/sprites/characters/npc-merchant.svg",
+      "width": 32,
+      "height": 32
+    },
+    "npc-villager": {
+      "path": "assets/sprites/characters/npc-villager.svg",
+      "width": 32,
+      "height": 32
+    },
+    "stall-shop": {
+      "path": "assets/sprites/structures/stall-shop.svg",
+      "width": 64,
+      "height": 48
+    },
+    "dock": {
+      "path": "assets/sprites/structures/dock.svg",
+      "width": 96,
+      "height": 64
+    },
+    "interaction-icon": {
+      "path": "assets/sprites/ui/interaction-icon.svg",
+      "width": 16,
+      "height": 16
+    },
+    "island-background": {
+      "path": "assets/sprites/structures/island-background.svg",
+      "width": 800,
+      "height": 600
+    },
+    "terrain-tree": {
+      "path": "assets/sprites/structures/terrain-tree.svg",
+      "width": 40,
+      "height": 60
+    },
+    "terrain-rock": {
+      "path": "assets/sprites/structures/terrain-rock.svg",
+      "width": 30,
+      "height": 30
     }
   },
   "audio": {

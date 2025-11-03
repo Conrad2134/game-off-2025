@@ -1,0 +1,116 @@
+{
+  "homeIsland": {
+    "terrain": {
+      "width": 800,
+      "height": 600,
+      "tileSize": 40
+    },
+    "walkableBounds": {
+      "minX": 50,
+      "maxX": 750,
+      "minY": 50,
+      "maxY": 550
+    },
+    "spawnPoints": {
+      "default": { "x": 400, "y": 300 },
+      "dock": { "x": 600, "y": 480 }
+    },
+    "stationaryNPCs": [
+      {
+        "id": "npc-fisherman-01",
+        "npcType": "fisherman",
+        "x": 200,
+        "y": 450,
+        "spriteKey": "npc-fisherman",
+        "facingDirection": "down",
+        "interactionRange": 60,
+        "collisionBounds": { "width": 32, "height": 32 },
+        "isInteractable": true
+      },
+      {
+        "id": "npc-elder-01",
+        "npcType": "elder",
+        "x": 400,
+        "y": 150,
+        "spriteKey": "npc-elder",
+        "facingDirection": "down",
+        "interactionRange": 60,
+        "collisionBounds": { "width": 32, "height": 32 },
+        "isInteractable": true
+      },
+      {
+        "id": "npc-merchant-01",
+        "npcType": "merchant",
+        "x": 350,
+        "y": 220,
+        "spriteKey": "npc-merchant",
+        "facingDirection": "down",
+        "interactionRange": 60,
+        "collisionBounds": { "width": 32, "height": 32 },
+        "isInteractable": true
+      }
+    ],
+    "wanderingNPCs": [
+      {
+        "id": "npc-villager-01",
+        "npcType": "villager",
+        "x": 300,
+        "y": 250,
+        "spriteKey": "npc-villager",
+        "speed": 50,
+        "wanderInterval": 2000,
+        "isInteractable": false,
+        "collisionBounds": { "width": 32, "height": 32 },
+        "wanderBounds": {
+          "minX": 100,
+          "maxX": 500,
+          "minY": 100,
+          "maxY": 400
+        }
+      },
+      {
+        "id": "npc-villager-02",
+        "npcType": "villager",
+        "x": 500,
+        "y": 350,
+        "spriteKey": "npc-villager",
+        "speed": 45,
+        "wanderInterval": 2500,
+        "isInteractable": false,
+        "collisionBounds": { "width": 32, "height": 32 },
+        "wanderBounds": {
+          "minX": 300,
+          "maxX": 700,
+          "minY": 200,
+          "maxY": 500
+        }
+      }
+    ],
+    "stalls": [
+      {
+        "id": "stall-merchant-01",
+        "stallType": "merchant",
+        "x": 320,
+        "y": 200,
+        "spriteKey": "stall-shop",
+        "interactionRange": 60,
+        "interactionMessage": "Merchant's Stall - Coming Soon!",
+        "collisionBounds": { "width": 64, "height": 48 },
+        "isActive": true,
+        "functionalityType": null
+      },
+      {
+        "id": "stall-dock-01",
+        "stallType": "dock",
+        "x": 600,
+        "y": 500,
+        "spriteKey": "dock",
+        "interactionRange": 80,
+        "interactionMessage": "Board your raft and set sail?",
+        "collisionBounds": { "width": 96, "height": 64 },
+        "isActive": true,
+        "functionalityType": "scene-transition"
+      }
+    ]
+  }
+}

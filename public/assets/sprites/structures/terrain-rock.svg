@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30">
+  <!-- Rock shape -->
+  <ellipse cx="15" cy="18" rx="14" ry="10" fill="#696969"/>
+  <ellipse cx="15" cy="12" rx="12" ry="9" fill="#808080"/>
+  <ellipse cx="15" cy="8" rx="8" ry="6" fill="#A9A9A9"/>
+  
+  <!-- Highlight -->
+  <ellipse cx="12" cy="7" rx="3" ry="2" fill="#C0C0C0" opacity="0.6"/>
+</svg>

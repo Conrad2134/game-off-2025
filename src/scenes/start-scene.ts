@@ -74,10 +74,13 @@ export class StartScene extends Phaser.Scene {
     subtitleText.setOrigin(0.5);
 
     // Create pixelated start button
-    this.createStartButton(width / 2, height * 0.65);
+    this.createStartButton(width / 2, height * 0.60);
+    
+    // Create home island button
+    this.createHomeIslandButton(width / 2, height * 0.73);
     
     // Create mini-game button (for testing ocean navigation)
-    this.createMiniGameButton(width / 2, height * 0.80);
+    this.createMiniGameButton(width / 2, height * 0.86);
 
     // Add floating animation to title
     this.tweens.add({
@@ -170,6 +173,66 @@ export class StartScene extends Phaser.Scene {
     this.cameras.main.fadeOut(500, 0, 0, 0);
     this.cameras.main.once('camerafadeoutcomplete', () => {
       this.scene.start('ocean');
+    });
+  }
+
+  private createHomeIslandButton(x: number, y: number): void {
+    const buttonWidth = 200;
+    const buttonHeight = 50;
+    const padding = 4;
+
+    // Create button container
+    const homeIslandButton = this.add.container(x, y);
+
+    // Button background
+    const buttonBg = this.add.graphics();
+    buttonBg.fillStyle(0xFF9800, 1);
+    buttonBg.fillRect(-buttonWidth / 2, -buttonHeight / 2, buttonWidth, buttonHeight);
+    
+    buttonBg.fillStyle(0xFFB74D, 1);
+    buttonBg.fillRect(
+      -buttonWidth / 2 + padding,
+      -buttonHeight / 2 + padding,
+      buttonWidth - padding * 2,
+      buttonHeight - padding * 2
+    );
+
+    // Button text
+    const buttonText = this.add.text(0, 0, 'HOME ISLAND', {
+      fontSize: '24px',
+      fontFamily: 'monospace, "Courier New", Courier',
+      color: '#ffffff',
+      shadow: {
+        offsetX: 2,
+        offsetY: 2,
+        color: '#000000',
+        blur: 0,
+        fill: true,
+      },
+    });
+    buttonText.setOrigin(0.5);
+
+    homeIslandButton.add([buttonBg, buttonText]);
+
+    // Make button interactive
+    const hitArea = new Phaser.Geom.Rectangle(-buttonWidth / 2, -buttonHeight / 2, buttonWidth, buttonHeight);
+    homeIslandButton.setInteractive(hitArea, Phaser.Geom.Rectangle.Contains);
+
+    homeIslandButton.on('pointerover', () => {
+      buttonText.setColor('#FFEB3B');
+      this.game.canvas.style.cursor = 'pointer';
+    });
+
+    homeIslandButton.on('pointerout', () => {
+      buttonText.setColor('#ffffff');
+      this.game.canvas.style.cursor = 'default';
+    });
+
+    homeIslandButton.on('pointerdown', () => {
+      this.cameras.main.fadeOut(500, 0, 0, 0);
+      this.cameras.main.once('camerafadeoutcomplete', () => {
+        this.scene.start('home-island');
+      });
     });
   }
 

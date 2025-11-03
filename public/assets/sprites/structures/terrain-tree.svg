@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="60" viewBox="0 0 40 60">
+  <!-- Tree trunk -->
+  <rect x="15" y="30" width="10" height="30" fill="#8B4513"/>
+  
+  <!-- Palm fronds -->
+  <ellipse cx="20" cy="25" rx="18" ry="8" fill="#228B22" transform="rotate(-30 20 25)"/>
+  <ellipse cx="20" cy="25" rx="18" ry="8" fill="#228B22" transform="rotate(30 20 25)"/>
+  <ellipse cx="20" cy="20" rx="18" ry="8" fill="#228B22" transform="rotate(0 20 20)"/>
+  
+  <!-- Center cluster -->
+  <circle cx="20" cy="22" r="8" fill="#32CD32"/>
+</svg>
