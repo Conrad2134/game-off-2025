@@ -17,6 +17,58 @@
       "path": "assets/sprites/placeholder/mast.svg",
       "width": 24,
       "height": 48
+    },
+    "rock": {
+      "path": "assets/sprites/hazards/rock.png",
+      "width": 60,
+      "height": 60
+    },
+    "wave": {
+      "path": "assets/sprites/hazards/wave.png",
+      "width": 60,
+      "height": 80
+    },
+    "storm": {
+      "path": "assets/sprites/hazards/storm.png",
+      "width": 200,
+      "height": 200
+    },
+    "seashell": {
+      "path": "assets/sprites/collectibles/seashell.png",
+      "width": 40,
+      "height": 40
+    },
+    "wood": {
+      "path": "assets/sprites/collectibles/wood.png",
+      "width": 40,
+      "height": 40
+    }
+  },
+  "audio": {
+    "collision-rock": {
+      "path": "assets/audio/collision-rock.mp3",
+      "volume": 0.5
+    },
+    "collision-wave": {
+      "path": "assets/audio/collision-wave.mp3",
+      "volume": 0.5
+    },
+    "collision-storm": {
+      "path": "assets/audio/collision-storm.mp3",
+      "volume": 0.5
+    },
+    "collect-shell": {
+      "path": "assets/audio/collect-shell.mp3",
+      "volume": 0.6
+    },
+    "collect-wood": {
+      "path": "assets/audio/collect-wood.mp3",
+      "volume": 0.6
+    },
+    "ocean-ambience": {
+      "path": "assets/audio/songs/ocean-ambience.mp3",
+      "volume": 0.3,
+      "loop": true
     }
   }
 }

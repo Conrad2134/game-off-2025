@@ -25,7 +25,7 @@ Implement an auto-scrolling ocean navigation mini-game where players steer a raf
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-**✅ Scene-First Architecture**: Ocean navigation will be implemented as a self-contained Phaser scene (`OceanNavigationScene`) in `src/scenes/ocean-navigation-scene.ts`. Scene manages its own state and transitions back to previous scenes on completion/failure.
+**✅ Scene-First Architecture**: Ocean navigation is integrated into the existing `OceanScene` in `src/scenes/ocean-scene.ts`. The scene manages its own state and transitions, with the mini-game systems enhancing the existing ocean gameplay with hazards, collectibles, and objectives.
 
 **✅ Data-Driven Design**: Hazard configurations (spawn rates, types, damage values), collectible configurations (spawn rates, wood health restoration), and difficulty scaling parameters will be defined in `src/data/minigames.json` under an `oceanNavigation` key. Scene logic will reference this configuration data.
 

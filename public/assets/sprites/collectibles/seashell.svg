@@ -1,0 +1,14 @@
+<svg width="32" height="32" xmlns="http://www.w3.org/2000/svg">
+  <!-- Pixel art seashell -->
+  <rect x="12" y="8" width="8" height="8" fill="#f4d8a8"/>
+  <rect x="8" y="16" width="8" height="8" fill="#e8c89c"/>
+  <rect x="16" y="16" width="8" height="8" fill="#f4d8a8"/>
+  <rect x="4" y="24" width="8" height="4" fill="#d4b88c"/>
+  <rect x="12" y="24" width="8" height="4" fill="#e8c89c"/>
+  <rect x="20" y="24" width="8" height="4" fill="#d4b88c"/>
+  <!-- Ridges -->
+  <rect x="12" y="12" width="8" height="2" fill="#d4b88c"/>
+  <rect x="8" y="20" width="16" height="2" fill="#d4b88c"/>
+  <!-- Highlight -->
+  <rect x="14" y="10" width="4" height="4" fill="#fff8dc"/>
+</svg>

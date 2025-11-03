@@ -1,0 +1,15 @@
+<svg width="40" height="32" xmlns="http://www.w3.org/2000/svg">
+  <!-- Pixel art wood plank -->
+  <rect x="4" y="12" width="32" height="8" fill="#8b4513"/>
+  <rect x="2" y="14" width="4" height="4" fill="#a0522d"/>
+  <rect x="34" y="14" width="4" height="4" fill="#654321"/>
+  <!-- Wood grain/texture -->
+  <rect x="8" y="14" width="4" height="4" fill="#a0522d"/>
+  <rect x="16" y="14" width="4" height="4" fill="#a0522d"/>
+  <rect x="24" y="14" width="4" height="4" fill="#a0522d"/>
+  <!-- Darker edge details -->
+  <rect x="4" y="12" width="32" height="2" fill="#654321"/>
+  <rect x="4" y="18" width="32" height="2" fill="#654321"/>
+  <!-- Highlight on top -->
+  <rect x="12" y="13" width="16" height="2" fill="#cd853f"/>
+</svg>

@@ -35,13 +35,13 @@ The ocean navigation mini-game can be launched from:
 1. **Direct Scene Start** (for testing):
    ```typescript
    // In src/main.ts, temporarily set as first scene
-   scene: [OceanNavigationScene, StartScene, OceanScene]
+   scene: [StartScene, OceanScene]
    ```
 
 2. **From Hub/Previous Scene** (production path):
    ```typescript
    // When player selects "Set Sail" or similar
-   this.scene.start('OceanNavigationScene', {
+   this.scene.start('ocean', {
      fromScene: 'IslandHubScene',
      difficulty: 1.0
    });
@@ -55,7 +55,7 @@ For rapid iteration during development:
 // Modify src/main.ts to skip to ocean navigation
 const config: Phaser.Types.Core.GameConfig = {
   // ... existing config ...
-  scene: [OceanNavigationScene], // Only load navigation scene
+  scene: [OceanScene], // Only load ocean scene
 };
 ```
 
@@ -68,7 +68,7 @@ npm run dev
 ```typescript
 // In any scene's create() method
 this.input.keyboard.on('keydown-O', () => {
-  this.scene.start('OceanNavigationScene', {
+  this.scene.start('ocean', {
     fromScene: this.scene.key
   });
 });
@@ -423,7 +423,7 @@ After completing Phase 1 (planning):
 ## FAQ
 
 **Q: How do I skip to the mini-game for testing?**  
-A: Modify `src/main.ts` to set `OceanNavigationScene` as the first scene temporarily.
+A: Modify `src/main.ts` to set `OceanScene` as the first scene temporarily.
 
 **Q: The game feels too easy/hard. How do I adjust?**  
 A: Edit difficulty curves in `src/data/minigames.json` and refresh the browser.

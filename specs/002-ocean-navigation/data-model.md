@@ -628,7 +628,7 @@ This data model provides:
 - **Clear relationships** between entities
 
 All entities align with:
-- ✅ **Scene-First Architecture**: Entities managed by OceanNavigationScene
+- ✅ **Scene-First Architecture**: Entities managed by OceanScene
 - ✅ **Data-Driven Design**: All parameters in minigames.json
 - ✅ **Performance Requirements**: Optimized for 60 FPS with pooling
 - ✅ **Browser-First**: LocalStorage for persistence, no server needed

@@ -1,27 +1,46 @@
 import Phaser from 'phaser';
 
 export class Raft {
-  private sprite: Phaser.GameObjects.Sprite | Phaser.GameObjects.Rectangle;
+  private sprite: Phaser.Physics.Arcade.Sprite | Phaser.Physics.Arcade.Image;
   private characterSprite: Phaser.GameObjects.Sprite | null = null;
   private mastSprite: Phaser.GameObjects.Sprite | null = null;
+  private scene: Phaser.Scene;
   private x: number;
   private y: number;
-  private velocityX: number = 0;
-  private velocityY: number = 0;
   private displayWidth: number = 64;
   private displayHeight: number = 32;
+  
+  // Health system (for ocean navigation mini-game)
+  public health: number = 3;
+  public maxHealth: number = 3;
+  public isInvulnerable: boolean = false;
+  public invulnerabilityTimer: number = 0;
 
   constructor(scene: Phaser.Scene, x: number, y: number, texture?: string, characterTexture?: string, mastTexture?: string) {
+    this.scene = scene;
     this.x = x;
     this.y = y;
 
-    // Create sprite or fallback rectangle
+    // Create physics-enabled sprite
     if (texture && scene.textures.exists(texture)) {
-      this.sprite = scene.add.sprite(x, y, texture);
+      this.sprite = scene.physics.add.sprite(x, y, texture);
       this.sprite.setDisplaySize(this.displayWidth, this.displayHeight);
     } else {
-      // Fallback: brown rectangle
-      this.sprite = scene.add.rectangle(x, y, this.displayWidth, this.displayHeight, 0x8b4513);
+      // Fallback: create a simple texture and use it
+      const graphics = scene.add.graphics();
+      graphics.fillStyle(0x8b4513, 1);
+      graphics.fillRect(0, 0, this.displayWidth, this.displayHeight);
+      graphics.generateTexture('raft-fallback', this.displayWidth, this.displayHeight);
+      graphics.destroy();
+      
+      this.sprite = scene.physics.add.sprite(x, y, 'raft-fallback');
+    }
+    
+    // Configure physics body
+    if (this.sprite.body) {
+      const body = this.sprite.body as Phaser.Physics.Arcade.Body;
+      body.setCollideWorldBounds(true);
+      body.setSize(this.displayWidth, this.displayHeight);
     }
     // Add mast sprite on the raft (offset to the right)
     if (mastTexture && scene.textures.exists(mastTexture)) {
@@ -37,25 +56,33 @@ export class Raft {
   }
 
   setVelocity(vx: number, vy: number): void {
-    this.velocityX = vx;
-    this.velocityY = vy;
+    // Apply velocity to physics body
+    if (this.sprite.body) {
+      const body = this.sprite.body as Phaser.Physics.Arcade.Body;
+      body.setVelocity(vx, vy);
+    }
   }
 
-  update(delta: number, bounds: { width: number; height: number }): void {
-    // Apply velocity to position (delta is in milliseconds)
-    const deltaSeconds = delta / 1000;
-    const newX = this.x + this.velocityX * deltaSeconds;
-    const newY = this.y + this.velocityY * deltaSeconds;
+  update(_delta: number, bounds: { width: number; height: number }): void {
+    // Physics body handles position updates, we just track it
+    this.x = this.sprite.x;
+    this.y = this.sprite.y;
 
-    // Clamp to boundaries
+    // Clamp to boundaries (physics body should handle this with collideWorldBounds)
     const halfWidth = this.displayWidth / 2;
     const halfHeight = this.displayHeight / 2;
 
-    this.x = Phaser.Math.Clamp(newX, halfWidth, bounds.width - halfWidth);
-    this.y = Phaser.Math.Clamp(newY, halfHeight, bounds.height - halfHeight);
+    // Manual clamping as backup
+    if (this.x < halfWidth || this.x > bounds.width - halfWidth ||
+        this.y < halfHeight || this.y > bounds.height - halfHeight) {
+      const clampedX = Phaser.Math.Clamp(this.x, halfWidth, bounds.width - halfWidth);
+      const clampedY = Phaser.Math.Clamp(this.y, halfHeight, bounds.height - halfHeight);
+      this.sprite.setPosition(clampedX, clampedY);
+      this.x = clampedX;
+      this.y = clampedY;
+    }
 
-    // Update sprite positions
-    this.sprite.setPosition(this.x, this.y);
+    // Update companion sprite positions
     if (this.mastSprite) {
       this.mastSprite.setPosition(this.x + 16, this.y - 16);
     }
@@ -75,5 +102,74 @@ export class Raft {
       this.displayWidth,
       this.displayHeight
     );
+  }
+
+  // Health system methods
+  takeDamage(amount: number): void {
+    if (this.isInvulnerable) {
+      return;
+    }
+    
+    this.health = Math.max(0, this.health - amount);
+    this.isInvulnerable = true;
+    this.invulnerabilityTimer = 500; // 500ms invulnerability
+    
+    // Visual feedback
+    this.sprite.setTint(0xff0000); // Red tint
+  }
+
+  heal(amount: number): void {
+    this.health = Math.min(this.maxHealth, this.health + amount);
+    
+    // Visual feedback
+    this.sprite.setTint(0x00ff00); // Green tint
+    this.scene.time.delayedCall(200, () => {
+      if (this.sprite) {
+        this.sprite.clearTint();
+      }
+    });
+  }
+
+  updateInvulnerability(delta: number): void {
+    if (this.isInvulnerable) {
+      this.invulnerabilityTimer -= delta;
+      
+      if (this.invulnerabilityTimer <= 0) {
+        this.isInvulnerable = false;
+        this.invulnerabilityTimer = 0;
+        this.sprite.clearTint();
+        this.sprite.setAlpha(1.0);
+      } else {
+        // Flash effect
+        const flashInterval = 100;
+        const shouldShow = Math.floor(this.invulnerabilityTimer / flashInterval) % 2 === 0;
+        this.sprite.setAlpha(shouldShow ? 1.0 : 0.5);
+        
+        if (this.characterSprite) {
+          this.characterSprite.setAlpha(shouldShow ? 1.0 : 0.5);
+        }
+        if (this.mastSprite) {
+          this.mastSprite.setAlpha(shouldShow ? 1.0 : 0.5);
+        }
+      }
+    }
+  }
+
+  resetHealth(): void {
+    this.health = this.maxHealth;
+    this.isInvulnerable = false;
+    this.invulnerabilityTimer = 0;
+    this.sprite.clearTint();
+    this.sprite.setAlpha(1.0);
+    if (this.characterSprite) {
+      this.characterSprite.setAlpha(1.0);
+    }
+    if (this.mastSprite) {
+      this.mastSprite.setAlpha(1.0);
+    }
+  }
+
+  getSprite(): Phaser.Physics.Arcade.Sprite | Phaser.Physics.Arcade.Image {
+    return this.sprite;
   }
 }

@@ -1,0 +1,91 @@
+{
+  "oceanNavigation": {
+    "session": {
+      "targetDuration": 90000,
+      "scrollSpeed": 100,
+      "totalDistance": 9000
+    },
+    "raft": {
+      "maxHealth": 3,
+      "invulnerabilityDuration": 500,
+      "moveSpeed": 200
+    },
+    "spawning": {
+      "chunkWidth": 200,
+      "minSpacing": 80,
+      "maxActiveObjects": 50,
+      "cellSize": 100
+    },
+    "difficulty": {
+      "spawnRate": {
+        "start": 2.5,
+        "end": 3.5,
+        "exponent": 1.5
+      },
+      "hazardRatio": {
+        "start": 0.5,
+        "end": 0.7,
+        "exponent": 1.0
+      },
+      "speedMultiplier": {
+        "start": 1.8,
+        "end": 2.2,
+        "exponent": 1.0
+      },
+      "milestones": [
+        { "progress": 0.0, "unlocks": ["rock", "wave", "storm", "seashell", "wood"] }
+      ]
+    },
+    "hazards": {
+      "rock": {
+        "damage": 1,
+        "spawnWeight": 1.0,
+        "cooldown": 300,
+        "collisionRadius": 30,
+        "spriteKey": "rock",
+        "scale": 1.0
+      },
+      "wave": {
+        "damage": 1,
+        "spawnWeight": 0.8,
+        "cooldown": 500,
+        "collisionBounds": { "width": 60, "height": 80 },
+        "pushForce": 150,
+        "spriteKey": "wave",
+        "scale": 1.0
+      },
+      "storm": {
+        "damage": 1,
+        "spawnWeight": 0.6,
+        "cooldown": 1000,
+        "collisionRadius": 100,
+        "duration": 5000,
+        "intensityMultiplier": 1.5,
+        "spriteKey": "storm",
+        "scale": 1.5
+      }
+    },
+    "collectibles": {
+      "seashell": {
+        "spawnWeight": 1.2,
+        "cooldown": 200,
+        "collectionRadius": 40,
+        "value": 1,
+        "spriteKey": "seashell",
+        "scale": 1.0,
+        "bobSpeed": 2,
+        "bobAmplitude": 5
+      },
+      "wood": {
+        "spawnWeight": 0.8,
+        "cooldown": 800,
+        "collectionRadius": 40,
+        "healAmount": 1,
+        "spriteKey": "wood",
+        "scale": 1.0,
+        "bobSpeed": 1.5,
+        "bobAmplitude": 3
+      }
+    }
+  }
+}
